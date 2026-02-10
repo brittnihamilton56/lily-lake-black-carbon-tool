@@ -3,8 +3,56 @@
 <head>
   <title>Lily Lake Black Carbon Tool</title>
 </head>
+
 <body>
   <h1>Lily Lake Black Carbon Exposure</h1>
-  <p>This tool explores how vehicle traffic near Lily Lake may affect black carbon exposure along the trail.</p>
+
+  <p>
+    This tool explores how vehicle traffic near Lily Lake may affect black carbon
+    exposure for people using the nearby trail.
+  </p>
+
+  <h2>Explore Exposure Scenarios</h2>
+
+  <label for="traffic">Traffic level near trailhead:</label><br>
+  <select id="traffic">
+    <option value="low">Low (few cars)</option>
+    <option value="medium">Medium</option>
+    <option value="high">High (busy / idling)</option>
+  </select>
+
+  <br><br>
+
+  <label for="distance">Distance from road:</label><br>
+  <select id="distance">
+    <option value="far">Far from road</option>
+    <option value="medium">Moderate distance</option>
+    <option value="close">Very close to road</option>
+  </select>
+
+  <br><br>
+
+  <button onclick="estimateExposure()">Estimate Exposure</button>
+
+  <h3 id="result"></h3>
+
+  <script>
+    function estimateExposure() {
+      const traffic = document.getElementById("traffic").value;
+      const distance = document.getElementById("distance").value;
+
+      let exposure = "MODERATE";
+
+      if (traffic === "high" && distance === "close") {
+        exposure = "HIGH";
+      } else if (traffic === "low" && distance === "far") {
+        exposure = "LOW";
+      }
+
+      document.getElementById("result").innerText =
+        "Estimated relative exposure: " + exposure;
+    }
+  </script>
 </body>
+
 </html>
