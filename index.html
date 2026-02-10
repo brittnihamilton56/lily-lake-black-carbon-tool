@@ -1,58 +1,300 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Lily Lake Black Carbon Tool</title>
+  <style>
+    :root{
+      --bg1:#f6f3ff;
+      --bg2:#e9fff6;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --accent:#7c3aed;
+      --accent2:#06b6d4;
+      --border:#e5e7eb;
+      --shadow: 0 10px 30px rgba(17,24,39,0.08);
+    }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 15% 10%, var(--bg1), transparent 60%),
+                  radial-gradient(1200px 600px at 85% 20%, var(--bg2), transparent 60%),
+                  #fbfbff;
+      padding: 28px 16px;
+    }
+    .wrap{ max-width: 900px; margin: 0 auto; }
+    .title{
+      display:flex; align-items:baseline; gap:10px; flex-wrap:wrap;
+      margin-bottom: 6px;
+    }
+    h1{ margin:0; font-size: 34px; letter-spacing:-0.5px; }
+    .badge{
+      font-size: 12px; padding: 4px 10px; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(124,58,237,0.18), rgba(6,182,212,0.18));
+      border: 1px solid rgba(124,58,237,0.25);
+      color: #4c1d95;
+    }
+    p{ margin: 10px 0; color: var(--muted); line-height:1.5; }
+    .grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:16px;
+      margin-top:16px;
+    }
+    @media (min-width: 880px){
+      .grid{ grid-template-columns: 1.05fr 0.95fr; }
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+    .card h2{
+      margin:0 0 10px 0;
+      font-size: 18px;
+      letter-spacing:-0.2px;
+    }
+    label{ display:block; font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+    select, input[type="number"]{
+      width:100%;
+      padding:10px 12px;
+      border-radius:12px;
+      border:1px solid var(--border);
+      font-size: 14px;
+      background:#fff;
+      outline:none;
+    }
+    input[type="range"]{ width:100%; }
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn{
+      margin-top:14px;
+      width:100%;
+      border:0;
+      border-radius:14px;
+      padding:12px 14px;
+      font-weight:700;
+      font-size: 14px;
+      color:white;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      cursor:pointer;
+      box-shadow: 0 10px 18px rgba(124,58,237,0.18);
+    }
+    .btn:active{ transform: translateY(1px); }
+    .results{
+      display:grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .metric{
+      border:1px dashed rgba(124,58,237,0.25);
+      background: rgba(124,58,237,0.05);
+      padding: 12px 12px;
+      border-radius: 14px;
+    }
+    .metric .k{ font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+    .metric .v{ font-size: 20px; font-weight: 800; letter-spacing:-0.2px; }
+    .pill{
+      display:inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background:#fff;
+      margin-top: 6px;
+    }
+    .pill.low{ border-color: rgba(34,197,94,0.35); background: rgba(34,197,94,0.10); color:#166534; }
+    .pill.mod{ border-color: rgba(234,179,8,0.35); background: rgba(234,179,8,0.12); color:#854d0e; }
+    .pill.high{ border-color: rgba(239,68,68,0.35); background: rgba(239,68,68,0.10); color:#7f1d1d; }
+
+    .fineprint{
+      margin-top:12px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .mini{
+      display:flex; justify-content:space-between; align-items:center;
+      font-size: 13px; color: var(--muted);
+      margin-top: 6px;
+    }
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+  </style>
 </head>
 
 <body>
-  <h1>Lily Lake Black Carbon Exposure</h1>
+  <div class="wrap">
+    <div class="title">
+      <h1>Lily Lake Black Carbon Exposure</h1>
+      <span class="badge">simple reasoning tool (toy model)</span>
+    </div>
 
-  <p>
-    This tool explores how vehicle traffic near Lily Lake may affect black carbon
-    exposure for people using the nearby trail.
-  </p>
+    <p>
+      Explore how <b>traffic</b> and <b>distance from Highway 7</b> might change black carbon (BC) concentration near the Lily Lake trail,
+      and how much a person might inhale during a visit.
+    </p>
 
-  <h2>Explore Exposure Scenarios</h2>
+    <div class="grid">
+      <div class="card">
+        <h2>Inputs</h2>
 
-  <label for="traffic">Traffic level near trailhead:</label><br>
-  <select id="traffic">
-    <option value="low">Low (few cars)</option>
-    <option value="medium">Medium</option>
-    <option value="high">High (busy / idling)</option>
-  </select>
+        <label for="traffic">Traffic near Highway 7 / trailhead</label>
+        <select id="traffic">
+          <option value="none">None / very low</option>
+          <option value="some" selected>Some traffic</option>
+          <option value="heavy">Heavy traffic</option>
+          <option value="idling">Heavy + idling / congestion</option>
+        </select>
 
-  <br><br>
+        <label for="distance">Distance from Highway 7 (meters)</label>
+        <input id="distance" type="range" min="40" max="500" step="10" value="50" />
+        <div class="mini">
+          <span>Near trailhead (~40–50 m)</span>
+          <span class="mono" id="distanceLabel">50 m</span>
+          <span>Backside of loop (~500 m)</span>
+        </div>
 
-  <label for="distance">Distance from road:</label><br>
-  <select id="distance">
-    <option value="far">Far from road</option>
-    <option value="medium">Moderate distance</option>
-    <option value="close">Very close to road</option>
-  </select>
+        <div class="row">
+          <div>
+            <label for="minutes">Time on trail (minutes)</label>
+            <input id="minutes" type="number" min="5" max="300" step="5" value="45" />
+          </div>
+          <div>
+            <label for="activity">Activity level</label>
+            <select id="activity">
+              <option value="walk" selected>Walking / easy pace</option>
+              <option value="hike">Hiking / moderate</option>
+              <option value="run">Jogging / running</option>
+            </select>
+          </div>
+        </div>
 
-  <br><br>
+        <button class="btn" onclick="runModel()">Estimate concentration & inhaled amount</button>
 
-  <button onclick="estimateExposure()">Estimate Exposure</button>
+        <div class="fineprint">
+          <b>Model idea:</b> BC decreases with distance like an exponential “fade” from the road.
+          Traffic scales the near-road concentration. This is for comparing scenarios, not “the truth.”
+        </div>
+      </div>
 
-  <h3 id="result"></h3>
+      <div class="card">
+        <h2>Results</h2>
+
+        <div class="results">
+          <div class="metric">
+            <div class="k">Estimated black carbon concentration</div>
+            <div class="v"><span id="conc">—</span> <span class="mono">µg/m³</span></div>
+          </div>
+
+          <div class="metric">
+            <div class="k">Estimated black carbon inhaled (over your time)</div>
+            <div class="v"><span id="inhaled">—</span> <span class="mono">µg</span></div>
+            <div class="k" style="margin-top:6px;">(uses breathing rate by activity)</div>
+          </div>
+
+          <div class="metric">
+            <div class="k">Relative category</div>
+            <div class="v" id="categoryText">—</div>
+            <div id="pillHolder"></div>
+          </div>
+        </div>
+
+        <div class="fineprint">
+          <b>Assumptions you can mention in your reflection:</b><br/>
+          • Uses BC as a proxy for traffic-related PM₂.₅ exposure<br/>
+          • Ignores wind direction, stability, and terrain (kept intentionally simple)<br/>
+          • “Inhaled amount” = concentration × breathing rate × time (a dose-style framing)
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
-    function estimateExposure() {
-      const traffic = document.getElementById("traffic").value;
-      const distance = document.getElementById("distance").value;
+    // --- Simple model knobs (you can tweak later if you want) ---
+    // Near-road baseline concentration for "some traffic" at d0 = 50 m (µg/m³)
+    // This is an adjustable "anchor" number for the toy model.
+    const C0_some_at_50m = 0.8; // µg/m³ (toy baseline)
 
-      let exposure = "MODERATE";
+    // Exponential decay length scale (meters). Larger = slower drop with distance.
+    const L = 120; // m (toy parameter)
 
-      if (traffic === "high" && distance === "close") {
-        exposure = "HIGH";
-      } else if (traffic === "low" && distance === "far") {
-        exposure = "LOW";
-      }
+    // Traffic scaling factors (relative to "some traffic")
+    const trafficFactor = {
+      none: 0.25,
+      some: 1.0,
+      heavy: 2.0,
+      idling: 3.0
+    };
 
-      document.getElementById("result").innerText =
-        "Estimated relative exposure: " + exposure;
+    // Breathing rate by activity (m³/hour). Rough, order-of-mag.
+    const breathRate_m3_per_hr = {
+      walk: 0.7,  // ~12 L/min
+      hike: 1.2,  // moderate exertion
+      run: 2.2    // higher exertion
+    };
+
+    // Helper: round nicely
+    function r(x, digits=2){
+      const p = Math.pow(10, digits);
+      return Math.round(x * p) / p;
     }
+
+    // Update distance label live
+    const distSlider = document.getElementById("distance");
+    const distLabel = document.getElementById("distanceLabel");
+    distSlider.addEventListener("input", () => {
+      distLabel.textContent = `${distSlider.value} m`;
+    });
+
+    function categorize(conc){
+      // Thresholds are qualitative for this toy model (µg/m³)
+      // Feel free to change these to match your story.
+      if (conc < 0.5) return {label:"LOW", cls:"low"};
+      if (conc < 1.5) return {label:"MODERATE", cls:"mod"};
+      return {label:"HIGH", cls:"high"};
+    }
+
+    function runModel(){
+      const traffic = document.getElementById("traffic").value;
+      const d = Number(document.getElementById("distance").value);     // meters
+      const minutes = Number(document.getElementById("minutes").value);// minutes
+      const activity = document.getElementById("activity").value;
+
+      // Model: start from an anchor at 50 m, scale by traffic, decay with distance
+      // C(d) = C0 * factor * exp(-(d - 50)/L)
+      // If d < 50, we cap it at 50 (since our anchor is defined there)
+      const dEff = Math.max(50, d);
+      const C0 = C0_some_at_50m * trafficFactor[traffic];
+      const conc = C0 * Math.exp(-(dEff - 50) / L); // µg/m³
+
+      // Inhaled mass over time:
+      // inhaled (µg) = conc (µg/m³) * breathing rate (m³/hr) * time (hr)
+      const br = breathRate_m3_per_hr[activity];
+      const time_hr = minutes / 60;
+      const inhaled = conc * br * time_hr;
+
+      // Write outputs
+      document.getElementById("conc").textContent = r(conc, 2);
+      document.getElementById("inhaled").textContent = r(inhaled, 2);
+
+      const cat = categorize(conc);
+      document.getElementById("categoryText").textContent = cat.label;
+
+      const pillHolder = document.getElementById("pillHolder");
+      pillHolder.innerHTML = `<span class="pill ${cat.cls}">${cat.label}</span>`;
+    }
+
+    // Run once on load so it isn't blank
+    runModel();
   </script>
 </body>
-
 </html>
